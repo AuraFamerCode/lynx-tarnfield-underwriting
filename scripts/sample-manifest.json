@@ -1,0 +1,592 @@
+{
+  "generated_for": "Tarnfield Commercial Insurance \u2014 fictional sample data",
+  "submissions": [
+    {
+      "ref": "TS-26-0141",
+      "key": "harbor",
+      "received_offset_min": 5890,
+      "broker": {
+        "agency": "Meridian Risk Partners",
+        "contactName": "Alicia Grant",
+        "email": "agrant@meridianrisk.example",
+        "phone": "(214) 555-0142"
+      },
+      "email": {
+        "fromName": "Alicia Grant",
+        "fromEmail": "agrant@meridianrisk.example",
+        "to": "submissions@tarnfield.example",
+        "subject": "New business submission \u2014 Harbor Point Retail Group LLC \u2014 Property & GL \u2014 eff. 03/01/2027",
+        "body": "Alicia \u2014\n\nAttached is a complete new business package for Harbor Point Retail Group, an 8-store home goods and apparel retailer operating in Texas and Oklahoma. They are moving the program at the 3/1/2027 renewal and asked us to bring it to Tarnfield.\n\nPackage includes the ACORD application, statement of values, five-year loss runs and a financial summary. The account is clean, management is strong, and they have agreed to a $25,000 property deductible. They are looking for a response by Friday if possible.\n\nHappy to jump on a call if anything is unclear.\n\nAlicia Grant\nMeridian Risk Partners\n(214) 555-0142"
+      },
+      "documents": [
+        {
+          "id": "TS-26-0141-app",
+          "title": "ACORD 125 application",
+          "filename": "ACORD 125 Application - TS-26-0141.pdf",
+          "docType": "application",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0141/ACORD 125 Application - TS-26-0141.pdf",
+          "sha256": "6e5e124acf75bf17759fd1237e370b9dd5a91a46f5bdce06c6166905c739dc3a"
+        },
+        {
+          "id": "TS-26-0141-sov",
+          "title": "Statement of values",
+          "filename": "Statement of Values - TS-26-0141.xlsx",
+          "docType": "schedule",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "path": "/samples/TS-26-0141/Statement of Values - TS-26-0141.xlsx",
+          "sha256": "efcae433f0d4074668eaabd7555f3064436f73334683c382ea072ed046e283ad"
+        },
+        {
+          "id": "TS-26-0141-loss",
+          "title": "Loss runs (5 years)",
+          "filename": "Loss Runs - TS-26-0141.pdf",
+          "docType": "loss_runs",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0141/Loss Runs - TS-26-0141.pdf",
+          "sha256": "01504c70ae6303b6fb04e91f185d7242a5cd648d43b49ccf338090d236e488b4"
+        },
+        {
+          "id": "TS-26-0141-fin",
+          "title": "Financial summary",
+          "filename": "Financial Summary - TS-26-0141.pdf",
+          "docType": "financials",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0141/Financial Summary - TS-26-0141.pdf",
+          "sha256": "602e6286ad6dfa5a9d4a826350ab3c0060bb78519f4af248fe7d8dab513abc30"
+        },
+        {
+          "id": "TS-26-0141-note",
+          "title": "Broker covering note",
+          "filename": "Covering Note - TS-26-0141.txt",
+          "docType": "covering_note",
+          "mime": "text/plain",
+          "path": "/samples/TS-26-0141/Covering Note - TS-26-0141.txt",
+          "sha256": "31cde4e7a40950a190b8bcf087a6443509cc72a02367dcfd04f8de2bf671987a"
+        }
+      ]
+    },
+    {
+      "ref": "TS-26-0142",
+      "key": "eastgate",
+      "received_offset_min": 4500,
+      "broker": {
+        "agency": "Great Lakes Brokerage",
+        "contactName": "Simone Laurent",
+        "email": "slaurent@greatlakesbrk.example",
+        "phone": "(312) 555-0164"
+      },
+      "email": {
+        "fromName": "Simone Laurent",
+        "fromEmail": "slaurent@greatlakesbrk.example",
+        "to": "submissions@tarnfield.example",
+        "subject": "Eastgate Family Restaurants \u2014 Property / GL / Liquor \u2014 eff. 03/15/2027",
+        "body": "Simone \u2014\n\nNew package attached for Eastgate Family Restaurants, five full-service casual restaurants around Columbus. They run a tight operation, all five kitchens have hood suppression, and they carry liquor at all locations.\n\nPlease note the prior carrier is exiting the Ohio restaurant segment \u2014 the non-renewal is not experience-driven. Loss runs show two slip-and-fall claims in the last two years, both closed. They want a quote effective 3/15/2027.\n\nSimone Laurent\nGreat Lakes Brokerage"
+      },
+      "documents": [
+        {
+          "id": "TS-26-0142-app",
+          "title": "ACORD 125 application",
+          "filename": "ACORD 125 Application - TS-26-0142.pdf",
+          "docType": "application",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0142/ACORD 125 Application - TS-26-0142.pdf",
+          "sha256": "bcbca75e875458620dca501c8f621667fcddc1b7b4ebd4667cbe030ae449b9d8"
+        },
+        {
+          "id": "TS-26-0142-sov",
+          "title": "Statement of values",
+          "filename": "Statement of Values - TS-26-0142.xlsx",
+          "docType": "schedule",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "path": "/samples/TS-26-0142/Statement of Values - TS-26-0142.xlsx",
+          "sha256": "9f84c3319b165093eaafabf3a787eacb56f05b3ba69a5763ec2ae695313ae59e"
+        },
+        {
+          "id": "TS-26-0142-loss",
+          "title": "Loss runs (5 years)",
+          "filename": "Loss Runs - TS-26-0142.pdf",
+          "docType": "loss_runs",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0142/Loss Runs - TS-26-0142.pdf",
+          "sha256": "ca7ad1977f029fbc9957d7b4d523d0297dfee27d0399a54832ac9b3d2d7e3c96"
+        },
+        {
+          "id": "TS-26-0142-note",
+          "title": "Broker covering note",
+          "filename": "Covering Note - TS-26-0142.txt",
+          "docType": "covering_note",
+          "mime": "text/plain",
+          "path": "/samples/TS-26-0142/Covering Note - TS-26-0142.txt",
+          "sha256": "83df780160504b9df04245d1e17cf42ee12c2f0794d2b025aef07ecdc29dc745"
+        }
+      ]
+    },
+    {
+      "ref": "TS-26-0143",
+      "key": "sierra",
+      "received_offset_min": 1560,
+      "broker": {
+        "agency": "Pacific Crest Underwriters",
+        "contactName": "Ryan Tom",
+        "email": "rtom@pacificcrest.example",
+        "phone": "(916) 555-0133"
+      },
+      "email": {
+        "fromName": "Ryan Tom",
+        "fromEmail": "rtom@pacificcrest.example",
+        "to": "submissions@tarnfield.example",
+        "subject": "Sierra Pacific Roofing Inc. \u2014 Property & GL \u2014 effective 02/01/2027",
+        "body": "Ryan \u2014\n\nAttached is the renewal package for Sierra Pacific Roofing, a commercial roofing contractor here in Sacramento. They do flat and low-slope commercial work only \u2014 no residential. Revenue is $8.4M this year.\n\nThey are currently with Golden State Casualty and are shopping the program at renewal. Loss runs are attached; there have been a few workmanship-related GL claims. Let me know if Tarnfield can look at this class.\n\nRyan Tom\nPacific Crest Underwriters"
+      },
+      "documents": [
+        {
+          "id": "TS-26-0143-app",
+          "title": "ACORD 125 application",
+          "filename": "ACORD 125 Application - TS-26-0143.pdf",
+          "docType": "application",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0143/ACORD 125 Application - TS-26-0143.pdf",
+          "sha256": "af55dcdb65a5cfafab54431e69a9f18bf48ce8c920207dd133919905a8b0204d"
+        },
+        {
+          "id": "TS-26-0143-sov",
+          "title": "Statement of values",
+          "filename": "Statement of Values - TS-26-0143.xlsx",
+          "docType": "schedule",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "path": "/samples/TS-26-0143/Statement of Values - TS-26-0143.xlsx",
+          "sha256": "3294421fd3446b63bebfd7d15f62d53b69f3f014d4a7cc72321c26e8efb91966"
+        },
+        {
+          "id": "TS-26-0143-loss",
+          "title": "Loss runs (5 years)",
+          "filename": "Loss Runs - TS-26-0143.pdf",
+          "docType": "loss_runs",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0143/Loss Runs - TS-26-0143.pdf",
+          "sha256": "01dd81ef5e231b50a946f34db1c40eb87f1fc8af34e51a61307f438831fded7a"
+        },
+        {
+          "id": "TS-26-0143-note",
+          "title": "Broker covering note",
+          "filename": "Covering Note - TS-26-0143.txt",
+          "docType": "covering_note",
+          "mime": "text/plain",
+          "path": "/samples/TS-26-0143/Covering Note - TS-26-0143.txt",
+          "sha256": "d5bbf0a2f7d7d876ff2e4436ae1cd885dc78cc7343d7526e134e06ebd6825a2e"
+        }
+      ]
+    },
+    {
+      "ref": "TS-26-0144",
+      "key": "bayside",
+      "received_offset_min": 1500,
+      "broker": {
+        "agency": "Coastal Commercial Brokers",
+        "contactName": "Marcus Bell",
+        "email": "mbell@coastalbrokers.example",
+        "phone": "(813) 555-0188"
+      },
+      "email": {
+        "fromName": "Marcus Bell",
+        "fromEmail": "mbell@coastalbrokers.example",
+        "to": "submissions@tarnfield.example",
+        "subject": "Bayside Terrace Apartments \u2014 Property & GL \u2014 Tampa \u2014 eff. 02/01/2027",
+        "body": "Marcus \u2014\n\nSending over the Bayside Terrace Apartments package, a 96-unit garden apartment community in Tampa (Hillsborough County). The asset is well maintained \u2014 roof replaced on two buildings after the 2025 storm season \u2014 but the property sits in Wind Zone 1 and the current carrier has pushed the wind deductible up.\n\nThey need a quote effective 2/1/2027. Five-year loss runs and FY2025 financials are attached. Please flag if a wind exclusion or higher wind deductible is needed.\n\nMarcus Bell\nCoastal Commercial Brokers"
+      },
+      "documents": [
+        {
+          "id": "TS-26-0144-app",
+          "title": "ACORD 125 application",
+          "filename": "ACORD 125 Application - TS-26-0144.pdf",
+          "docType": "application",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0144/ACORD 125 Application - TS-26-0144.pdf",
+          "sha256": "68dd319c0f01d82d594eefb47aee99df094d64ba0c02f7769f9c1dc52362a097"
+        },
+        {
+          "id": "TS-26-0144-sov",
+          "title": "Statement of values",
+          "filename": "Statement of Values - TS-26-0144.xlsx",
+          "docType": "schedule",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "path": "/samples/TS-26-0144/Statement of Values - TS-26-0144.xlsx",
+          "sha256": "242afbd5d28934f7562f37c1f628a74649bff9cda395cc4719dac495c39862b0"
+        },
+        {
+          "id": "TS-26-0144-loss",
+          "title": "Loss runs (5 years)",
+          "filename": "Loss Runs - TS-26-0144.pdf",
+          "docType": "loss_runs",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0144/Loss Runs - TS-26-0144.pdf",
+          "sha256": "af2f45f08b6e7fc407d64a0578a119cdb7deec2c204477065b29a0f1c663e413"
+        },
+        {
+          "id": "TS-26-0144-fin",
+          "title": "Financial summary",
+          "filename": "Financial Summary - TS-26-0144.pdf",
+          "docType": "financials",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0144/Financial Summary - TS-26-0144.pdf",
+          "sha256": "8d60d21b71ea6ce59c9f00654076d9aa5b1c546bb98f7a611c9c4d100acbddc2"
+        },
+        {
+          "id": "TS-26-0144-note",
+          "title": "Broker covering note",
+          "filename": "Covering Note - TS-26-0144.txt",
+          "docType": "covering_note",
+          "mime": "text/plain",
+          "path": "/samples/TS-26-0144/Covering Note - TS-26-0144.txt",
+          "sha256": "3483458ad5a417b94af6ce7e47b642d26df315d42dc5159e0b644bc52680ff08"
+        }
+      ]
+    },
+    {
+      "ref": "TS-26-0145",
+      "key": "cedar",
+      "received_offset_min": 300,
+      "broker": {
+        "agency": "Northwest Commercial Brokers",
+        "contactName": "Erin Walsh",
+        "email": "ewalsh@northwestcb.example",
+        "phone": "(503) 555-0127"
+      },
+      "email": {
+        "fromName": "Erin Walsh",
+        "fromEmail": "ewalsh@northwestcb.example",
+        "to": "submissions@tarnfield.example",
+        "subject": "Cedar & Stone Cabinetry \u2014 Property & GL \u2014 effective 01/15/2027",
+        "body": "Erin \u2014\n\nNew submission for Cedar & Stone Cabinetry in Portland. They manufacture custom cabinets and do installation work around Oregon and southwest Washington. Application, statement of values and the ACORD sections are attached.\n\nThe carrier's loss-run portal is down this morning \u2014 I will send the five-year loss runs as soon as it is back up, hopefully tomorrow. Please get started with what is here; they need coverage bound by 1/15/2027. Let me know if anything else is missing.\n\nErin Walsh\nNorthwest Commercial Brokers"
+      },
+      "documents": [
+        {
+          "id": "TS-26-0145-app",
+          "title": "ACORD 125 application",
+          "filename": "ACORD 125 Application - TS-26-0145.pdf",
+          "docType": "application",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0145/ACORD 125 Application - TS-26-0145.pdf",
+          "sha256": "c4ccb67c994b362b240770f030d10ab53f4da83a4c601d1fe8d247e90f8ffecc"
+        },
+        {
+          "id": "TS-26-0145-sov",
+          "title": "Statement of values",
+          "filename": "Statement of Values - TS-26-0145.xlsx",
+          "docType": "schedule",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "path": "/samples/TS-26-0145/Statement of Values - TS-26-0145.xlsx",
+          "sha256": "97521785265be9c8402f36cd90bbf3ef98497fd5a1252d61d696bb93b5deec68"
+        },
+        {
+          "id": "TS-26-0145-note",
+          "title": "Broker covering note",
+          "filename": "Covering Note - TS-26-0145.txt",
+          "docType": "covering_note",
+          "mime": "text/plain",
+          "path": "/samples/TS-26-0145/Covering Note - TS-26-0145.txt",
+          "sha256": "7ce5d2c64b24062518eadd98b778fd55be21077f12ebf8f8bf83842c4fdafe50"
+        }
+      ]
+    },
+    {
+      "ref": "TS-26-0146",
+      "key": "northgate",
+      "received_offset_min": 2940,
+      "broker": {
+        "agency": "Heartland Insurance Group",
+        "contactName": "Denise Kowalski",
+        "email": "dkowalski@heartlandig.example",
+        "phone": "(614) 555-0119"
+      },
+      "email": {
+        "fromName": "Denise Kowalski",
+        "fromEmail": "dkowalski@heartlandig.example",
+        "to": "submissions@tarnfield.example",
+        "subject": "Northgate Medical Plaza LLC \u2014 Property & GL \u2014 effective 02/01/2027",
+        "body": "Denise \u2014\n\nAttached is a clean medical office building risk for your review: Northgate Medical Plaza, three buildings in the Columbus suburbs, 148,000 sq ft total, multi-tenant outpatient clinics and imaging, no surgery. Masonry construction, built 2004\u20132016.\n\nNo losses in five years, strong sponsorship, and the current carrier is not competitive at renewal. Values and financials are attached. Effective 2/1/2027.\n\nDenise Kowalski\nHeartland Insurance Group"
+      },
+      "documents": [
+        {
+          "id": "TS-26-0146-app",
+          "title": "ACORD 125 application",
+          "filename": "ACORD 125 Application - TS-26-0146.pdf",
+          "docType": "application",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0146/ACORD 125 Application - TS-26-0146.pdf",
+          "sha256": "669ce77fe4aad3e103c6b0b06936c46221d912d46fa070c186369d23756d11c6"
+        },
+        {
+          "id": "TS-26-0146-sov",
+          "title": "Statement of values",
+          "filename": "Statement of Values - TS-26-0146.xlsx",
+          "docType": "schedule",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "path": "/samples/TS-26-0146/Statement of Values - TS-26-0146.xlsx",
+          "sha256": "9921f46a30f1e4704f38c252ed1a8cfe21d0a7d9bc6ca98cb817fac98939c042"
+        },
+        {
+          "id": "TS-26-0146-loss",
+          "title": "Loss runs (5 years)",
+          "filename": "Loss Runs - TS-26-0146.pdf",
+          "docType": "loss_runs",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0146/Loss Runs - TS-26-0146.pdf",
+          "sha256": "d7c77becc883e4d467ee11256bbac8440b56595a6945bedf7694f3f505f1df83"
+        },
+        {
+          "id": "TS-26-0146-fin",
+          "title": "Financial summary",
+          "filename": "Financial Summary - TS-26-0146.pdf",
+          "docType": "financials",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0146/Financial Summary - TS-26-0146.pdf",
+          "sha256": "5be5a642e88666470b4524297cefcc69550b457826150b02ff2678135df8d1fb"
+        },
+        {
+          "id": "TS-26-0146-note",
+          "title": "Broker covering note",
+          "filename": "Covering Note - TS-26-0146.txt",
+          "docType": "covering_note",
+          "mime": "text/plain",
+          "path": "/samples/TS-26-0146/Covering Note - TS-26-0146.txt",
+          "sha256": "9346062e802a1fe70636a67aba15a2ce967f64c1a952a0935d19a22d0943ec52"
+        }
+      ]
+    },
+    {
+      "ref": "TS-26-0147",
+      "key": "vantage",
+      "received_offset_min": 1680,
+      "broker": {
+        "agency": "Basin Commercial Insurance",
+        "contactName": "Hannah Ito",
+        "email": "hito@basincommercial.example",
+        "phone": "(775) 555-0121"
+      },
+      "email": {
+        "fromName": "Hannah Ito",
+        "fromEmail": "hito@basincommercial.example",
+        "to": "submissions@tarnfield.example",
+        "subject": "Vantage Logistics Warehouses \u2014 Property & GL \u2014 effective 02/01/2027",
+        "body": "Hannah \u2014\n\nAttached is the Vantage Logistics Warehouses package \u2014 four warehouse/distribution buildings in Reno and California (Stockton and Fresno). They are a clean landlord risk with good tenants; one tenant does third-party logistics and uses racked storage for standard commodities (no hazmat).\n\nApplication, statement of values, loss runs and financials are attached. Effective date requested is 2/1/2027. Please confirm receipt and let me know if you need anything else.\n\nHannah Ito\nBasin Commercial Insurance"
+      },
+      "documents": [
+        {
+          "id": "TS-26-0147-app",
+          "title": "ACORD 125 application",
+          "filename": "ACORD 125 Application - TS-26-0147.pdf",
+          "docType": "application",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0147/ACORD 125 Application - TS-26-0147.pdf",
+          "sha256": "d3906fb68e5d9a9f3ea7a1ab3000690f0b335b9a443791cff644807b0af44a90"
+        },
+        {
+          "id": "TS-26-0147-sov",
+          "title": "Statement of values",
+          "filename": "Statement of Values - TS-26-0147.xlsx",
+          "docType": "schedule",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "path": "/samples/TS-26-0147/Statement of Values - TS-26-0147.xlsx",
+          "sha256": "97a08692f8c801bbaf4ac9904254455189a2efe223088629494766517b58986f"
+        },
+        {
+          "id": "TS-26-0147-loss",
+          "title": "Loss runs (5 years)",
+          "filename": "Loss Runs - TS-26-0147.pdf",
+          "docType": "loss_runs",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0147/Loss Runs - TS-26-0147.pdf",
+          "sha256": "846aaf9c052018cfe0830ef3226f0a40c2809b8fd6b2a3ea4710fbb6fe3e4425"
+        },
+        {
+          "id": "TS-26-0147-fin",
+          "title": "Financial summary",
+          "filename": "Financial Summary - TS-26-0147.pdf",
+          "docType": "financials",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0147/Financial Summary - TS-26-0147.pdf",
+          "sha256": "b873c7fa9acb7804af0f5f5a2c715ad64a445ba287bb7f535e320e0acca919c3"
+        },
+        {
+          "id": "TS-26-0147-note",
+          "title": "Broker covering note",
+          "filename": "Covering Note - TS-26-0147.txt",
+          "docType": "covering_note",
+          "mime": "text/plain",
+          "path": "/samples/TS-26-0147/Covering Note - TS-26-0147.txt",
+          "sha256": "802bb1fd99b255e785c4447c0c20ec0ce1eea4680d30bb4d54205e44f0f624d0"
+        }
+      ]
+    },
+    {
+      "ref": "TS-26-0148",
+      "key": "brookfield",
+      "received_offset_min": 6060,
+      "broker": {
+        "agency": "Keystone Brokerage Partners",
+        "contactName": "Paul Ziegler",
+        "email": "pziegler@keystonebp.example",
+        "phone": "(215) 555-0156"
+      },
+      "email": {
+        "fromName": "Paul Ziegler",
+        "fromEmail": "pziegler@keystonebp.example",
+        "to": "submissions@tarnfield.example",
+        "subject": "Brookfield Event Center \u2014 Property, GL & Liquor \u2014 effective 01/01/2027",
+        "body": "Paul \u2014\n\nSending the Brookfield Event Center package. It is a single banquet and event venue in King of Prussia with a posted capacity of 320 guests and a full liquor license. They host weddings, corporate events and trade association dinners.\n\nEffective date is 1/1/2027 so timing is tight. Package includes the application, statement of values, five-year loss runs and covering note. Let me know if you need anything further.\n\nPaul Ziegler\nKeystone Brokerage Partners"
+      },
+      "documents": [
+        {
+          "id": "TS-26-0148-app",
+          "title": "ACORD 125 application",
+          "filename": "ACORD 125 Application - TS-26-0148.pdf",
+          "docType": "application",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0148/ACORD 125 Application - TS-26-0148.pdf",
+          "sha256": "462d39c6412e210526002ca6cabe56f124c765200866d5f69c15b84b5a9271d4"
+        },
+        {
+          "id": "TS-26-0148-sov",
+          "title": "Statement of values",
+          "filename": "Statement of Values - TS-26-0148.xlsx",
+          "docType": "schedule",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "path": "/samples/TS-26-0148/Statement of Values - TS-26-0148.xlsx",
+          "sha256": "512dfde1bee3f662c6c3acef31c3b0a094f2dffd73044a3a2ef5f9bdcd65c6cc"
+        },
+        {
+          "id": "TS-26-0148-loss",
+          "title": "Loss runs (5 years)",
+          "filename": "Loss Runs - TS-26-0148.pdf",
+          "docType": "loss_runs",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0148/Loss Runs - TS-26-0148.pdf",
+          "sha256": "a2f55a15a9f988b0e085b03107ec59e9ef258304ad884bb978dee87781a4243b"
+        },
+        {
+          "id": "TS-26-0148-note",
+          "title": "Broker covering note",
+          "filename": "Covering Note - TS-26-0148.txt",
+          "docType": "covering_note",
+          "mime": "text/plain",
+          "path": "/samples/TS-26-0148/Covering Note - TS-26-0148.txt",
+          "sha256": "6ec83fde085938a274a9aa5ae264295018ec3a4b9fdcaa219541082e9eb3595f"
+        }
+      ]
+    },
+    {
+      "ref": "TS-26-0149",
+      "key": "copperline",
+      "received_offset_min": 7320,
+      "broker": {
+        "agency": "Piedmont Risk Group",
+        "contactName": "Tara Nguyen",
+        "email": "tnguyen@piedmontrisk.example",
+        "phone": "(704) 555-0190"
+      },
+      "email": {
+        "fromName": "Tara Nguyen",
+        "fromEmail": "tnguyen@piedmontrisk.example",
+        "to": "submissions@tarnfield.example",
+        "subject": "Copperline Brewing Co. \u2014 Property & GL \u2014 effective 01/15/2027",
+        "body": "Tara \u2014\n\nAttached is the Copperline Brewing package. They are a small craft brewery and taproom in Asheville \u2014 15-barrel brewhouse, no canning line, no distribution beyond self-hauled kegs to a handful of local restaurants. In operation since June 2025, so no long loss history.\n\nTwo standard carriers have already declined them on class. Property and GL requested effective 1/15/2027. The application, statement of values, loss runs (since inception) and covering note are attached.\n\nTara Nguyen\nPiedmont Risk Group"
+      },
+      "documents": [
+        {
+          "id": "TS-26-0149-app",
+          "title": "ACORD 125 application",
+          "filename": "ACORD 125 Application - TS-26-0149.pdf",
+          "docType": "application",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0149/ACORD 125 Application - TS-26-0149.pdf",
+          "sha256": "c41a07e92918ac7ce2dd272cdb7cee4f80ae74a828e36641181da2ba502b85d7"
+        },
+        {
+          "id": "TS-26-0149-sov",
+          "title": "Statement of values",
+          "filename": "Statement of Values - TS-26-0149.xlsx",
+          "docType": "schedule",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "path": "/samples/TS-26-0149/Statement of Values - TS-26-0149.xlsx",
+          "sha256": "5974a83ab1de4042e17f47ea4957baab0cc6335cc388b6dedc4feda4eac80607"
+        },
+        {
+          "id": "TS-26-0149-loss",
+          "title": "Loss runs (5 years)",
+          "filename": "Loss Runs - TS-26-0149.pdf",
+          "docType": "loss_runs",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0149/Loss Runs - TS-26-0149.pdf",
+          "sha256": "b86e4832c146cbf21b2603b3d7bcb26e2c76dee87ed68dc602bcdfdd47b078a5"
+        },
+        {
+          "id": "TS-26-0149-note",
+          "title": "Broker covering note",
+          "filename": "Covering Note - TS-26-0149.txt",
+          "docType": "covering_note",
+          "mime": "text/plain",
+          "path": "/samples/TS-26-0149/Covering Note - TS-26-0149.txt",
+          "sha256": "0af3dec6118c036fcfe512407a126b6051e5d157037649d10e77feb490b01523"
+        }
+      ]
+    },
+    {
+      "ref": "TS-26-0150",
+      "key": "brightwater",
+      "received_offset_min": 25,
+      "broker": {
+        "agency": "Bluegrass Risk Advisors",
+        "contactName": "Ethan Cole",
+        "email": "ecole@bluegrassrisk.example",
+        "phone": "(615) 555-0177"
+      },
+      "email": {
+        "fromName": "Ethan Cole",
+        "fromEmail": "ecole@bluegrassrisk.example",
+        "to": "submissions@tarnfield.example",
+        "subject": "Brightwater Dental Group \u2014 Property & GL \u2014 effective 02/01/2027",
+        "body": "Ethan \u2014\n\nNew submission attached for Brightwater Dental Group, two dental clinics in Nashville and Franklin, Tennessee. General dentistry only \u2014 no oral surgery under general anesthesia. Both locations are leased and recently built out.\n\nClean five-year loss history (none), and the current carrier is non-renewing the program because they are leaving the dental class in Tennessee. They need a quote effective 2/1/2027. Application, statement of values and loss runs attached.\n\nEthan Cole\nBluegrass Risk Advisors"
+      },
+      "documents": [
+        {
+          "id": "TS-26-0150-app",
+          "title": "ACORD 125 application",
+          "filename": "ACORD 125 Application - TS-26-0150.pdf",
+          "docType": "application",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0150/ACORD 125 Application - TS-26-0150.pdf",
+          "sha256": "b6c210412d984b0c739e40df4fa01ab3ed28acca529dbf121a93982ce12f92fe"
+        },
+        {
+          "id": "TS-26-0150-sov",
+          "title": "Statement of values",
+          "filename": "Statement of Values - TS-26-0150.xlsx",
+          "docType": "schedule",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "path": "/samples/TS-26-0150/Statement of Values - TS-26-0150.xlsx",
+          "sha256": "f49b39eb3edecf7b3f5a588611f098293e0acad3b4c093d7dc817a279ac1f613"
+        },
+        {
+          "id": "TS-26-0150-loss",
+          "title": "Loss runs (5 years)",
+          "filename": "Loss Runs - TS-26-0150.pdf",
+          "docType": "loss_runs",
+          "mime": "application/pdf",
+          "path": "/samples/TS-26-0150/Loss Runs - TS-26-0150.pdf",
+          "sha256": "a96e9de89e725277c2e2db29d714cf989109948c0ec28556a16d18cf3d2f9965"
+        },
+        {
+          "id": "TS-26-0150-note",
+          "title": "Broker covering note",
+          "filename": "Covering Note - TS-26-0150.txt",
+          "docType": "covering_note",
+          "mime": "text/plain",
+          "path": "/samples/TS-26-0150/Covering Note - TS-26-0150.txt",
+          "sha256": "e9661e30a4b7986ab16f211d24198c4dcae4e62bfb3fa20070dfe24a23a669fa"
+        }
+      ]
+    }
+  ]
+}
