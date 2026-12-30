@@ -533,18 +533,13 @@ function applyRuleOverrides(args: {
   const { results, ledger, extracted, lossStats, premiumTotal } = args;
   const byId = new Map(results.map((r) => [r.ruleId, { ...r }]));
   const lv = (path: string) => ledger[path]?.value;
-  const set = (id: string, triggered: boolean, finding: string, paths: string[]) => {
+  const set = (id: string, triggered: boolean, finding: string, paths: string[], force = false) => {
     const existing = byId.get(id);
     if (!existing) return;
-    // Only overwrite when code can evaluate the rule authoritatively, or when turning it on.
-    if (triggered) {
-      existing.triggered = true;
-      if (!existing.finding || existing.finding.length < 12) existing.finding = finding;
-      else existing.finding = finding;
-      existing.evidencePaths = paths.filter((p) => p in ledger);
-    } else if (existing.triggered === false || existing.triggered === undefined) {
-      existing.triggered = false;
-      if (!existing.finding || existing.finding.length < 12) existing.finding = finding;
+    // Code-authoritative rules (force=true) override the model both ways; judgment rules only get turned on by code.
+    if (force || triggered || existing.triggered === false || existing.triggered === undefined) {
+      existing.triggered = triggered;
+      if (force || triggered || !existing.finding || existing.finding.length < 12) existing.finding = finding;
       existing.evidencePaths = paths.filter((p) => p in ledger);
     }
     byId.set(id, existing);
@@ -554,10 +549,10 @@ function applyRuleOverrides(args: {
   const gl36 = lossStats.glCount36m;
   const prop60 = lossStats.propertyCount60mOver25k;
   if (lossStats.lossRunsPresent) {
-    if (gl36 >= 3) set("D2", true, `${gl36} GL claims in the last 36 months meets the decline threshold of 3.`, ["loss_runs.gl_claim_count_36m"]);
-    else set("D2", false, `${gl36} GL claim(s) in the last 36 months — below the decline threshold of 3.`, ["loss_runs.gl_claim_count_36m"]);
-    if (prop60 >= 3) set("D3", true, `${prop60} property claims over $25,000 in the last 60 months meets the decline threshold of 3.`, ["loss_runs.property_claim_count_60m_over_25k"]);
-    else set("D3", false, `${prop60} property claim(s) over $25,000 in the last 60 months — below the decline threshold of 3.`, ["loss_runs.property_claim_count_60m_over_25k"]);
+    if (gl36 >= 3) set("D2", true, `${gl36} GL claims in the last 36 months meets the decline threshold of 3.`, ["loss_runs.gl_claim_count_36m"], true);
+    else set("D2", false, `${gl36} GL claim(s) in the last 36 months — below the decline threshold of 3.`, ["loss_runs.gl_claim_count_36m"], true);
+    if (prop60 >= 3) set("D3", true, `${prop60} property claims over $25,000 in the last 60 months meets the decline threshold of 3.`, ["loss_runs.property_claim_count_60m_over_25k"], true);
+    else set("D3", false, `${prop60} property claim(s) over $25,000 in the last 60 months — below the decline threshold of 3.`, ["loss_runs.property_claim_count_60m_over_25k"], true);
     const r4 = gl36 >= 2 || lossStats.glAnyOver100k;
     set(
       "R4",
@@ -565,7 +560,8 @@ function applyRuleOverrides(args: {
       r4
         ? `${gl36} GL claim(s) in the last 36 months${lossStats.glAnyOver100k ? `; largest GL claim ${fmtMoney(lossStats.glLargest)} exceeds $100,000` : ` (${fmtMoney(lossStats.glTotal36m)} total)`} — meets the referral trigger.`
         : `${gl36} GL claim(s) in the last 36 months, largest ${fmtMoney(lossStats.glLargest)} — below referral thresholds.`,
-      ["loss_runs.gl_claim_count_36m", "loss_runs.gl_largest_claim"]
+      ["loss_runs.gl_claim_count_36m", "loss_runs.gl_largest_claim"],
+      true
     );
     const r5 = prop60 >= 2;
     set(
@@ -574,19 +570,20 @@ function applyRuleOverrides(args: {
       r5
         ? `${prop60} property claims over $25,000 in the last 60 months (${fmtMoney(lossStats.propertyTotal60mOver25k)}) — meets the referral trigger.`
         : `${prop60} property claim(s) over $25,000 in the last 60 months — below the referral threshold of 2.`,
-      ["loss_runs.property_claim_count_60m_over_25k", "loss_runs.property_claims_over_25k_total"]
+      ["loss_runs.property_claim_count_60m_over_25k", "loss_runs.property_claims_over_25k_total"],
+      true
     );
   }
 
   // TIV / size rules
   const effectiveTiv = Number(lv("derived.tiv_effective") || 0);
   if (effectiveTiv > 0) {
-    if (effectiveTiv > 75_000_000) set("R11", true, `Total insured value ${fmtMoney(effectiveTiv)} exceeds $75M — CUO referral.`, ["derived.tiv_effective"]);
-    else if (premiumTotal > 500_000) set("R11", true, `Indicative premium ${fmtMoney(premiumTotal)} exceeds $500,000 — CUO referral.`, ["derived.premium_indicated"]);
-    else set("R11", false, `TIV ${fmtMoney(effectiveTiv)} and indicative premium ${fmtMoney(premiumTotal)} are within Senior Underwriter authority (CUO limits: $75M / $500k).`, ["derived.tiv_effective"]);
+    if (effectiveTiv > 75_000_000) set("R11", true, `Total insured value ${fmtMoney(effectiveTiv)} exceeds $75M — CUO referral.`, ["derived.tiv_effective"], true);
+    else if (premiumTotal > 500_000) set("R11", true, `Indicative premium ${fmtMoney(premiumTotal)} exceeds $500,000 — CUO referral.`, ["derived.premium_indicated"], true);
+    else set("R11", false, `TIV ${fmtMoney(effectiveTiv)} and indicative premium ${fmtMoney(premiumTotal)} are within Senior Underwriter authority (CUO limits: $75M / $500k).`, ["derived.tiv_effective"], true);
 
-    if (effectiveTiv > 20_000_000) set("R1", true, `Total insured value ${fmtMoney(effectiveTiv)} exceeds the Underwriter authority limit of $20,000,000.`, ["derived.tiv_effective", "locations.total_value"]);
-    else set("R1", false, `Total insured value ${fmtMoney(effectiveTiv)} is within the Underwriter authority limit of $20,000,000.`, ["derived.tiv_effective"]);
+    if (effectiveTiv > 20_000_000) set("R1", true, `Total insured value ${fmtMoney(effectiveTiv)} exceeds the Underwriter authority limit of $20,000,000.`, ["derived.tiv_effective", "locations.total_value"], true);
+    else set("R1", false, `Total insured value ${fmtMoney(effectiveTiv)} is within the Underwriter authority limit of $20,000,000.`, ["derived.tiv_effective"], true);
   }
 
   // Wind rules — code-authoritative from schedule facts
@@ -601,7 +598,8 @@ function applyRuleOverrides(args: {
       : windLocs.length
         ? "Coastal wind zone location(s) are below the $5,000,000 referral threshold."
         : "No scheduled location is in a coastal wind zone.",
-    windOver5 ? [`locations.${locs.indexOf(windOver5)}.wind_zone`, `locations.${locs.indexOf(windOver5)}.total_value`] : ["locations.wind_zone_any"]
+    windOver5 ? [`locations.${locs.indexOf(windOver5)}.wind_zone`, `locations.${locs.indexOf(windOver5)}.total_value`] : ["locations.wind_zone_any"],
+    true
   );
   const frameWind = windLocs.find((l) => /frame|wood/i.test(l.construction || "") && (l.building_value ?? 0) + (l.contents_value ?? 0) + (l.bi_value ?? 0) > 2_500_000);
   set(
@@ -610,26 +608,27 @@ function applyRuleOverrides(args: {
     frameWind
       ? `${frameWind.id} is wood-frame construction in a coastal wind zone with ${fmtMoney((frameWind.building_value ?? 0) + (frameWind.contents_value ?? 0) + (frameWind.bi_value ?? 0))} of values — above the $2,500,000 referral threshold.`
       : "No frame-construction location in a coastal wind zone exceeds $2,500,000 in values.",
-    frameWind ? [`locations.${locs.indexOf(frameWind)}.construction`, `locations.${locs.indexOf(frameWind)}.total_value`] : ["locations.frame_any"]
+    frameWind ? [`locations.${locs.indexOf(frameWind)}.construction`, `locations.${locs.indexOf(frameWind)}.total_value`] : ["locations.frame_any"],
+    true
   );
 
   // New venture
   const years = extracted.application.insured.years_in_business;
   if (years !== null && years !== undefined) {
-    if (years < 2) set("R7", true, `In operation ${years} years — under the 2-year new-venture threshold.`, ["insured.years_in_business"]);
-    else set("R7", false, `In operation ${years} years — meets the 2-year experience requirement.`, ["insured.years_in_business"]);
+    if (years < 2) set("R7", true, `In operation ${years} years — under the 2-year new-venture threshold.`, ["insured.years_in_business"], true);
+    else set("R7", false, `In operation ${years} years — meets the 2-year experience requirement.`, ["insured.years_in_business"], true);
   }
 
   // Flags with authoritative arithmetic
   const maxShare = Number(lv("locations.max_location_share") || 0);
   if (locs.length > 1) {
-    set("F1", maxShare > 0.6, maxShare > 0.6 ? `Largest location is ${(maxShare * 100).toFixed(0)}% of total insured value (above 60%).` : `Largest location is ${(maxShare * 100).toFixed(0)}% of total insured value — below the 60% concentration flag.`, ["locations.max_location_share"]);
+    set("F1", maxShare > 0.6, maxShare > 0.6 ? `Largest location is ${(maxShare * 100).toFixed(0)}% of total insured value (above 60%).` : `Largest location is ${(maxShare * 100).toFixed(0)}% of total insured value — below the 60% concentration flag.`, ["locations.max_location_share"], true);
   } else {
-    set("F1", false, "Single-location risk — value concentration flag does not apply.", []);
+    set("F1", false, "Single-location risk — value concentration flag does not apply.", [], true);
   }
   const oldYear = Number(lv("locations.oldest_year_built") || 0);
-  set("F3", oldYear > 0 && oldYear < 1980, oldYear > 0 && oldYear < 1980 ? `Oldest building was constructed in ${oldYear} (pre-1980).` : oldYear ? `Oldest building was constructed in ${oldYear}.` : "Construction year not stated.", oldYear ? ["locations.oldest_year_built"] : []);
-  set("F4", lossStats.openReserves > 0, lossStats.openReserves > 0 ? `Loss history includes ${fmtMoney(lossStats.openReserves)} of open reserves.` : "No open reserves in the loss history.", ["loss_runs.open_reserves"]);
+  set("F3", oldYear > 0 && oldYear < 1980, oldYear > 0 && oldYear < 1980 ? `Oldest building was constructed in ${oldYear} (pre-1980).` : oldYear ? `Oldest building was constructed in ${oldYear}.` : "Construction year not stated.", oldYear ? ["locations.oldest_year_built"] : [], true);
+  set("F4", lossStats.openReserves > 0, lossStats.openReserves > 0 ? `Loss history includes ${fmtMoney(lossStats.openReserves)} of open reserves.` : "No open reserves in the loss history.", ["loss_runs.open_reserves"], true);
   const lines = (extracted.application.request.lines_of_business || []).map((l) => l.toLowerCase());
   const wantsProp = lines.some((l) => l.includes("property"));
   const wantsGL = lines.some((l) => l.includes("general liability") || l === "gl");
@@ -643,7 +642,8 @@ function applyRuleOverrides(args: {
     lowProp || lowGL
       ? `Low deductible(s): ${lowProp ? `property ${fmtMoney(propDed)} (guide minimum $10,000)` : ""}${lowProp && lowGL ? "; " : ""}${lowGL ? `GL ${fmtMoney(glDed)} (guide minimum $2,500)` : ""}.`
       : "Requested property and GL deductibles meet the guide minimums.",
-    lowProp ? ["request.property_deductible"] : lowGL ? ["request.gl_deductible"] : []
+    lowProp ? ["request.property_deductible"] : lowGL ? ["request.gl_deductible"] : [],
+    true
   );
 
   // Liquor requested, or clear on-premises liquor service, is authoritative
@@ -674,7 +674,8 @@ function applyRuleOverrides(args: {
     assembly
       ? `${/banquet|event venue|event center|ballroom|hotel\b/.test(textAll) ? "Hospitality / event venue exposure" : "Assembly occupancy"}${capacity ? ` with posted capacity ${capacity}` : ""} — meets the referral trigger.`
       : "Not a hotel, banquet/event venue, or assembly occupancy above 300 persons.",
-    assembly ? ["insured.operations_description"] : []
+    assembly ? ["insured.operations_description"] : [],
+    true
   );
 
   // Decline list — regex affirmative triggers (LLM may still trigger for novel cases)
@@ -700,9 +701,9 @@ function applyRuleOverrides(args: {
     (/non-renewed|nonrenewed|cancelled/.test(priorText) && !/market withdrawal|carrier exiting|exiting the|exit from|leaving the|carrier market/.test(priorText) && !/not experience/.test(priorText));
   const marketExit = /market withdrawal|carrier exiting|exiting the|exit from|leaving the|carrier market|not experience-driven/.test(priorText);
   if (explicitlyAdverse) {
-    set("R8", true, "Prior carrier declined, cancelled or non-renewed the risk — meets the prior adverse action referral trigger.", ["insured.prior_actions", "request.reason_for_change"]);
+    set("R8", true, "Prior carrier declined, cancelled or non-renewed the risk — meets the prior adverse action referral trigger.", ["insured.prior_actions", "request.reason_for_change"], true);
   } else if (marketExit && !/declined by/.test(priorText)) {
-    set("R8", false, "Prior non-renewal reflects a carrier exiting the class/territory, not an adverse action against the insured.", ["insured.prior_actions", "request.reason_for_change"]);
+    set("R8", false, "Prior non-renewal reflects a carrier exiting the class/territory, not an adverse action against the insured.", ["insured.prior_actions", "request.reason_for_change"], true);
   }
 
   // F2 — BI concentration at any location
@@ -825,7 +826,7 @@ export async function runPipeline(input: PipelineInput): Promise<Submission> {
       const { data, usage } = await llmJson<any>({
         system: EXTRACT_APP_SYSTEM,
         user: buildExtractAppUser({ documents: appInputDocs.map((d) => ({ id: d.id, title: d.title, docType: d.docType, text: d.text })) }),
-        maxTokens: 2000,
+        maxTokens: 2400,
       });
       const normalized = normalizeApplication(data, docIds);
       const repaired = repairApplication(normalized, appDoc, docs.find((d) => d.docType === "financials"));
@@ -904,7 +905,7 @@ export async function runPipeline(input: PipelineInput): Promise<Submission> {
           const { data, usage } = await llmJson<any>({
             system: EXTRACT_LOSSES_SYSTEM,
             user: buildExtractLossesUser({ docId: lossDoc.id, title: lossDoc.title, text: lossDoc.text }),
-            maxTokens: 2000,
+            maxTokens: 2400,
           });
           return { data: normalizeLossRuns(data, lossDoc), usage };
         },
@@ -1002,7 +1003,7 @@ export async function runPipeline(input: PipelineInput): Promise<Submission> {
           lossStats: deterministic.lossStats,
           today: startedIso.slice(0, 10),
         }),
-        maxTokens: 1800,
+        maxTokens: 3200,
       });
       const normalized = normalizeRiskOutput(data, ledgerWithRec, extracted, deterministic.lossStats, premium.total, reconcile);
       return { data: normalized, usage };

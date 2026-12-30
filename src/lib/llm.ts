@@ -13,7 +13,7 @@ let cached: ProviderConfig | null = null;
 const PREFERRED_OPENAI = ["gpt-5-mini", "gpt-5.1-mini", "gpt-4.1-mini", "gpt-4o-mini", "gpt-5-nano", "gpt-4.1"];
 const PREFERRED_ANTHROPIC = ["claude-haiku-4-5", "claude-haiku-5.5", "claude-3-5-haiku", "claude-sonnet-4-5", "claude-3-5-sonnet"];
 const PREFERRED_OPENROUTER = ["anthropic/claude-haiku-5.5", "google/gemini-3.5-flash", "openai/gpt-5.4-nano", "anthropic/claude-3.5-haiku", "google/gemini-2.5-flash", "openai/gpt-4o-mini"];
-const PREFERRED_GOOGLE = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-3.5-flash", "gemini-1.5-flash"];
+const PREFERRED_GOOGLE = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash-lite", "gemini-2.5-flash"];
 
 function candidates(): ProviderConfig[] {
   const list: ProviderConfig[] = [];
@@ -93,7 +93,7 @@ async function resolveModel(config: ProviderConfig): Promise<ProviderConfig> {
       config.provider === "openai" ? "gpt-4o-mini" :
       config.provider === "anthropic" ? "claude-3-5-haiku-latest" :
       config.provider === "openrouter" ? "google/gemini-2.5-flash" :
-      config.provider === "google" ? "gemini-2.5-flash" : "openai";
+      config.provider === "google" ? "gemini-3.5-flash-lite" : "openai";
     return { ...config, model: fallback };
   }
 }
@@ -120,6 +120,39 @@ async function getWorkingConfig(): Promise<ProviderConfig> {
   throw new Error(`No working LLM provider configured. ${lastErr instanceof Error ? lastErr.message : ""}`);
 }
 
+
+function retryDelayMs(text: string, header: string | null, attempt: number): number {
+  const fromHeader = header ? Number(header) : NaN;
+  if (Number.isFinite(fromHeader) && fromHeader > 0) return Math.min(70_000, fromHeader * 1000 + 500);
+  const m = /"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/.exec(text);
+  if (m) return Math.min(70_000, Math.ceil(Number(m[1])) * 1000 + 800);
+  return Math.min(70_000, 6000 * (attempt + 1));
+}
+
+async function fetchJsonWithRetry(label: string, url: string, init: RequestInit, maxAttempts = 5): Promise<any> {
+  let lastText = "";
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    // fresh timeout signal per attempt
+    const res = await fetch(url, { ...init, signal: AbortSignal.timeout(120000) });
+    const text = await res.text();
+    if (res.ok) {
+      try {
+        return JSON.parse(text);
+      } catch {
+        throw new Error(`${label}: invalid JSON response`);
+      }
+    }
+    lastText = text;
+    const retryable = res.status === 429 || res.status === 503 || res.status === 500 || res.status === 502;
+    if (!retryable || attempt === maxAttempts - 1) {
+      throw new Error(`${label} ${res.status}: ${text.slice(0, 300)}`);
+    }
+    const wait = retryDelayMs(text, res.headers.get("retry-after"), attempt);
+    await new Promise((r) => setTimeout(r, wait));
+  }
+  throw new Error(`${label}: ${lastText.slice(0, 200)}`);
+}
+
 type Msg = { role: "system" | "user" | "assistant"; content: string };
 
 // Pollinations' anonymous tier allows one reply per network every ~45 seconds.
@@ -135,19 +168,15 @@ async function acquirePollinationsSlot(): Promise<void> {
 async function callProvider(cfg: ProviderConfig, messages: Msg[], opts: { maxTokens?: number; temperature?: number }): Promise<{ text: string; tokensIn: number; tokensOut: number }> {
   const maxTokens = opts.maxTokens ?? 2400;
   const temperature = opts.temperature ?? 0.1;
-  const timeout = AbortSignal.timeout(300000);
 
   if (cfg.provider === "anthropic") {
     const system = messages.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
     const rest = messages.filter((m) => m.role !== "system").map((m) => ({ role: m.role, content: m.content }));
-    const res = await fetch(`${cfg.baseUrl}/messages`, {
+    const data = await fetchJsonWithRetry("Anthropic", `${cfg.baseUrl}/messages`, {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": cfg.apiKey, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({ model: cfg.model, max_tokens: maxTokens, temperature, system, messages: rest }),
-      signal: timeout,
     });
-    if (!res.ok) throw new Error(`Anthropic ${res.status}: ${(await res.text()).slice(0, 300)}`);
-    const data = await res.json();
     const text = (data.content || []).filter((b: any) => b.type === "text").map((b: any) => b.text).join("");
     return { text, tokensIn: data.usage?.input_tokens ?? 0, tokensOut: data.usage?.output_tokens ?? 0 };
   }
@@ -155,18 +184,15 @@ async function callProvider(cfg: ProviderConfig, messages: Msg[], opts: { maxTok
   if (cfg.provider === "google") {
     const system = messages.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
     const user = messages.filter((m) => m.role !== "system").map((m) => m.content).join("\n\n");
-    const res = await fetch(`${cfg.baseUrl}/models/${encodeURIComponent(cfg.model)}:generateContent?key=${cfg.apiKey}`, {
+    const data = await fetchJsonWithRetry("Google", `${cfg.baseUrl}/models/${encodeURIComponent(cfg.model)}:generateContent?key=${cfg.apiKey}`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         system_instruction: system ? { parts: [{ text: system }] } : undefined,
         contents: [{ role: "user", parts: [{ text: user }] }],
-        generationConfig: { temperature, maxOutputTokens: maxTokens },
+        generationConfig: { temperature, maxOutputTokens: maxTokens, responseMimeType: "application/json" },
       }),
-      signal: timeout,
     });
-    if (!res.ok) throw new Error(`Google ${res.status}: ${(await res.text()).slice(0, 300)}`);
-    const data = await res.json();
     const text = (data.candidates?.[0]?.content?.parts || []).map((p: any) => p.text || "").join("");
     return { text, tokensIn: data.usageMetadata?.promptTokenCount ?? 0, tokensOut: data.usageMetadata?.candidatesTokenCount ?? 0 };
   }
@@ -179,14 +205,11 @@ async function callProvider(cfg: ProviderConfig, messages: Msg[], opts: { maxTok
     headers["HTTP-Referer"] = "https://tarnfield-lynx.example";
     headers["X-Title"] = "Tarnfield Lynx Underwriting Desk";
   }
-  const res = await fetch(`${cfg.baseUrl}/chat/completions`, {
+  const data = await fetchJsonWithRetry(cfg.provider, `${cfg.baseUrl}/chat/completions`, {
     method: "POST",
     headers,
     body: JSON.stringify({ model: cfg.model, messages, temperature, max_tokens: maxTokens }),
-    signal: timeout,
   });
-  if (!res.ok) throw new Error(`${cfg.provider} ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  const data = await res.json();
   const choice = data.choices?.[0];
   let text: string = choice?.message?.content ?? "";
   if (Array.isArray(text)) text = text.map((p: any) => p.text || "").join("");

@@ -128,8 +128,14 @@ async function finalize(s: Submission): Promise<Submission> {
     generatedAt: s.recommendation.generatedAt,
   };
 
+  const existingBody = s.followup?.body?.trim() || "";
+  const looksLikeEmail = existingBody.length >= 80 && /^(hi|hello|dear)\b/i.test(existingBody) && /(tarnfield|regards|sincerely|thank)/i.test(existingBody);
   const followup = s.followup
-    ? { ...s.followup, body: buildFollowupBody({ ...s, reconcile }), items: reconcile.gaps.map((g) => g.title) }
+    ? {
+        ...s.followup,
+        body: looksLikeEmail ? existingBody : buildFollowupBody({ ...s, reconcile }),
+        items: reconcile.gaps.map((g) => g.title),
+      }
     : null;
 
   // A referral is always within the referring underwriter's authority to make.
